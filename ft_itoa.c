@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:26:32 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/12 14:57:47 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/12 15:23:50 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static int	ft_strlenint(long n)
 	if (n < 0)
 	{
 		count++;
-		ft_strlenint(-n);
+		n *= -1;
 	}
 	while (n > 9)
 	{
@@ -50,18 +50,10 @@ char	*ft_itoa(int n)
 	size--;
 	while (m > 9)
 	{
-		nbr[size] = m % 10;
-		m /= 10;
+		nbr[size] = (m % 10) + '0';
+		m = (m / 10);
 		size--;
 	}
-	nbr[size] = m % 10;
+	nbr[size] = (m % 10) + '0';
 	return (nbr);
-}
-
-int	main(void)
-{
-	char *a;
-
-	a = ft_itoa(-2147483647);
-	printf("%s", a);
 }
