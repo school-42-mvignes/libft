@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/09 17:23:37 by mvignes           #+#    #+#              #
-#    Updated: 2025/11/12 12:29:50 by mvignes          ###   ########.fr        #
+#    Updated: 2025/11/12 16:20:13 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,7 +36,6 @@ SRCS= ft_isalpha.c\
 	  *ft_substr.c\
 	  *ft_strjoin.c\
 	  *ft_strtrim.c\
-	  **ft_split.c\
 	  *ft_itoa.c\
 	  *ft_strmapi.c\
 	  ft_striteri.c\

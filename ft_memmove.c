@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 11:59:40 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/11 14:32:55 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/12 18:29:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 	{
 		while (0 < --n)
 			tmp_dest[n] = tmp_src[n];
+		tmp_dest[n] = tmp_src[n];
 	}
 	else
 	{
