@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:28:14 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/11 22:24:58 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/13 19:20:37 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_putstr_fd(char *s, int fd)
 	i = 0;
 	while (s[i] != '\0')
 	{
-		ft_putchar_fd(fd, s[i]);
+		ft_putchar_fd(s[i], fd);
 		i++;
 	}
 }

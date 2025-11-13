@@ -6,16 +6,15 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 18:13:52 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/13 17:08:10 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/13 20:16:04 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalpha(char c)
+int	ft_isalpha(int c)
 {
-	if ((c > 64 && c < 91)
-	|| (c > 96 && c < 123))
+	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
 		return (1);
 	return (0);
 }
