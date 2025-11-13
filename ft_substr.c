@@ -6,15 +6,15 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:31:00 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/13 18:43:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/13 19:16:41 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static	int	ft_size(char const *s, unsigned int start, size_t len)
+static int	ft_size(char const *s, unsigned int start, size_t len)
 {
-	size_t size;
+	size_t	size;
 
 	size = ft_strlen(&s[start]);
 	if (size > len)
@@ -28,15 +28,15 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*new;
 	size_t	i;
-	size_t size;
+	size_t	size;
 
-	size = ft_size(s, start, len);	
+	size = ft_size(s, start, len);
 	new = malloc(sizeof(char) * (size) + 1);
 	if (!new)
 		return (NULL);
 	new[0] = '\0';
 	if ((start + 1 > ft_strlen(s)))
-		return(new);
+		return (new);
 	i = 0;
 	while ((s[start] != '\0') && (i < size))
 		new[i++] = s[start++];
@@ -54,7 +54,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (size > len)
 		size = len;
 	if (start > ft_strlen(s))
-		size = 0;		
+		size = 0;
 	new = malloc(sizeof(char) * (size) + 1);
 	if (!new)
 		return (NULL);
