@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:30:42 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/14 01:15:50 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/14 01:34:57 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,24 +29,23 @@ static int	ft_verif_set(char c, char const *set)
 static int	ft_star_end(char const *s1, char const *set, int position)
 {
 	int	i;
-	
+
 	if (position == 0)
 	{
 		i = 0;
 		while (!ft_verif_set(s1[i], set))
 			i++;
-		return(i);
+		return (i);
 	}
 	if (position == 1)
 	{
 		i = ft_strlen(s1) - 1;
 		while (!ft_verif_set(s1[i], set))
 			i--;
-		return(i);
+		return (i);
 	}
-	return(0);
+	return (0);
 }
-
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
@@ -65,8 +64,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 	{
 		start = ft_star_end(s1, set, 0);
 		end = ft_star_end(s1, set, 1);
-		printf("%d\n", start);
-		printf("%d\n", end);
 		cpy = ft_substr(s1, start, (end - start + 1));
 	}
 	return (cpy);
@@ -179,5 +176,3 @@ char	*ft_strtrim(char const *s1, char const *set)
 	cpy[i] = '\0';
 	return (cpy);
 }*/
-
-
