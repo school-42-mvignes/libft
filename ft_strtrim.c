@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:30:42 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/13 21:58:05 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/14 01:15:50 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,35 +26,114 @@ static int	ft_verif_set(char c, char const *set)
 	return (1);
 }
 
+static int	ft_star_end(char const *s1, char const *set, int position)
+{
+	int	i;
+	
+	if (position == 0)
+	{
+		i = 0;
+		while (!ft_verif_set(s1[i], set))
+			i++;
+		return(i);
+	}
+	if (position == 1)
+	{
+		i = ft_strlen(s1) - 1;
+		while (!ft_verif_set(s1[i], set))
+			i--;
+		return(i);
+	}
+	return(0);
+}
+
+
+char	*ft_strtrim(char const *s1, char const *set)
+{
+	char	*cpy;
+	int		start;
+	int		end;
+
+	if (!s1)
+	{
+		cpy = ft_strdup("");
+		return (cpy);
+	}
+	else if (ft_strlen(set) == 0)
+		cpy = ft_strdup((char *)s1);
+	else
+	{
+		start = ft_star_end(s1, set, 0);
+		end = ft_star_end(s1, set, 1);
+		printf("%d\n", start);
+		printf("%d\n", end);
+		cpy = ft_substr(s1, start, (end - start + 1));
+	}
+	return (cpy);
+}
+/*
+int	main(void)
+{
+	char	*r;
+
+	r = ft_strtrim("abababatestabababa", "ab");
+	printf("%s\n", r);
+}
+
+
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	char	*cpy;
 	int		i;
-	int		j;
+	int		start;
 	int		size;
 
-	i = -1;
-	size = 0;
-	while (s1[++i])
-		size += ft_verif_set(s1[i], set);
-	size += 1;
-	cpy = malloc(sizeof(char) * size);
-	i = 0;
-	j = 0;
-	while (s1[i])
+	if (!s1)
 	{
-		if (ft_verif_set(s1[i], set) == 1)
-		{
-			cpy[j] = s1[i];
-			j++;
-		}
-		i++;
+		cpy = ft_strdup("");
+		return (cpy);
 	}
-	cpy[i] = '\0';
+	start = 0;
+	size = 0;
+	i = -1;
+	while (!ft_verif_set(s1[++i], set))
+		start += ft_verif_set(s1[i], set);
+	i = ft_strlen(s1) + 1;
+	while (!ft_verif_set(s1[--i], set))
+		size -= ft_verif_set(s1[i], set);
+	cpy = malloc(sizeof(char) * (size + 1));
+	if (!cpy)
+		return (0);
+	cpy = ft_substr(s1, start, size);
 	return (cpy);
 }
 
-/*
+
+
+
+
+
+
+
+
+
+
+
+
+static int	ft_verif_set(char c, char const *set)
+{
+	int	i;
+
+	i = 0;
+	while (set[i] != '\0')
+	{
+		if (c == set[i])
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 static int	ft_sup_set_l(char const *s, char const *set)
 {
 	int	i;
@@ -72,7 +151,7 @@ static int	ft_sup_set_r(char const *s, char const *set)
 	i = (ft_strlen(s) - 1);
 	while (ft_verif_set(s[i], set) == 0)
 		i--;
-	return (i + 1);
+	return (i);
 }
 
 char	*ft_strtrim(char const *s1, char const *set)
@@ -84,12 +163,12 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 	start = ft_sup_set_l(s1, set);
 	size = ft_sup_set_r(s1, set) - start;
-	cpy = malloc(sizeof(char) * size + 1);
+	cpy = malloc(sizeof(char) * (size + 1));
 	if (!cpy)
 		return (NULL);
 	i = 0;
 	cpy[i] = '\0';
-	if (ft_strlen(s1) == 0)
+	if (!s1)
 		return (cpy);
 	while (i < size + 1)
 	{
@@ -99,12 +178,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 	}
 	cpy[i] = '\0';
 	return (cpy);
-}
-
-int	main(void)
-{
-	char	*r;
-
-	r = ft_strtrim("test", "");
-	printf("%s\n", r);
 }*/
+
+
