@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/09 17:23:37 by mvignes           #+#    #+#              #
-#    Updated: 2025/11/13 17:14:03 by mvignes          ###   ########.fr        #
+#    Updated: 2025/11/15 17:18:36 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,7 +36,7 @@ SRCS= ft_isalpha.c\
 	  ft_substr.c\
 	  ft_strjoin.c\
 	  ft_strtrim.c\
-	  ft_split\
+	  ft_split.c\
 	  ft_itoa.c\
 	  ft_strmapi.c\
 	  ft_striteri.c\
@@ -45,12 +45,23 @@ SRCS= ft_isalpha.c\
 	  ft_putendl_fd.c\
 	  ft_putnbr_fd.c
 
-NAME    = libft.a
+SRCS_BONUS = ft_lstnew_bonus.c\
+		ft_lstadd_front_bonus.c\
+		ft_lstsize_bonus.c\
+		ft_lstlast_bonus.c\
+		ft_lstadd_back_bonus.c\
+		ft_lstdelone_bonus.c\
+		ft_lstclear_bonus.c\
+		ft_lstiter_bonus.c\
+		ft_lstmap_bonus.c\
+
+NAME   	= libft.a
 INC		= libft.h
-CC      = cc -Wall -Wextra -Werror
+CC     	= cc -Wall -Wextra -Werror
 
 RM		= rm -f
-OBJS    = $(SRCS:.c=.o)
+OBJS	  = $(SRCS:.c=.o)
+OBJS_BONUS	= $(SRCS_BONUS:.c=.o)
 
 %.o: %.c $(INC)
 	$(CC) -I $(INC) -c $< -o $@ 
@@ -60,12 +71,15 @@ all: $(NAME)
 $(NAME): $(OBJS) $(INC)
 	ar rcs $(NAME) $(OBJS)
 
+bonus: $(OBJS) $(OBJS_BONUS)
+	ar rcs $(NAME) $(OBJS) $(OBJS_BONUS)
+
 clean:
-	$(RM) $(OBJS)
+	$(RM) $(OBJS) $(OBJS_BONUS)
 
 fclean: clean
 	$(RM) $(NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
