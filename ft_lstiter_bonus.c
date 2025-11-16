@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 15:30:59 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/15 16:17:23 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/16 16:16:41 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
-	while(lst)
+	while (lst)
 	{
 		f((lst)->content);
 		lst = lst->next;

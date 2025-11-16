@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/14 13:05:33 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/15 15:38:08 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/16 16:16:15 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,5 @@ t_list	*ft_lstnew(void *content)
 		return (0);
 	element->content = content;
 	element->next = 0;
-	return(element);
+	return (element);
 }
