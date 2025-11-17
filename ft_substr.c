@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:31:00 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/14 20:38:17 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/17 11:15:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*new;
 	size_t	i;
-	size_t size;
+	size_t	size;
 
 	size = ft_strlen(&s[start]);
 	if (size > len)
@@ -66,7 +66,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (new);
 }
 
-int main(void)
+int	main(void)
 {
 	char *s = ft_substr("hola", -1, 0);
 	printf("%s", s);
