@@ -64,7 +64,7 @@ OBJS	  = $(SRCS:.c=.o)
 OBJS_BONUS	= $(SRCS_BONUS:.c=.o)
 
 %.o: %.c $(INC)
-	$(CC) -I $(INC) -c $< -o $@ 
+	$(CC) -c $< -o $@
 
 all: $(NAME)
 
